@@ -3,14 +3,26 @@ package lle;
 import java.util.Scanner;
 
 public class ConsolaAhorcado {
+    private static final String[] DIBUJOS_AHORCADO = {
+        "  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========",
+        "  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========",
+        "  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========",
+        "  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========",
+        "  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========",
+        "  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========",
+        "  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n========="
+    };
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         V1Juego juego = new V1Juego();
 
         System.out.println("=== JUEGO AHORCADO (v1.0) ===");
 
-        while (true) {
-            System.out.println("\nPalabra: " + juego.getProgresoFormateado());
+        while (juego.getFallos() < V1Juego.MAX_FALLOS) {
+            System.out.println("\n" + DIBUJOS_AHORCADO[juego.getFallos()]);
+            System.out.println("Palabra: " + juego.getProgresoFormateado());
+            System.out.println("Fallos: " + juego.getFallos() + "/" + V1Juego.MAX_FALLOS);
             System.out.print("Introduce una letra: ");
 
             String entrada = scanner.nextLine().trim();
@@ -23,8 +35,13 @@ public class ConsolaAhorcado {
             if (juego.intentarLetra(letra)) {
                 System.out.println("¡Acierto! La letra '" + Character.toUpperCase(letra) + "' esta en la palabra.");
             } else {
-                System.out.println("La letra '" + Character.toUpperCase(letra) + "' no esta en la palabra.");
+                System.out.println("Fallo. La letra '" + Character.toUpperCase(letra) + "' no esta en la palabra.");
             }
         }
+
+        // Muestra el dibujo final completo al alcanzar los 6 fallos
+        System.out.println("\n" + DIBUJOS_AHORCADO[juego.getFallos()]);
+        System.out.println("Fallos: " + juego.getFallos() + "/" + V1Juego.MAX_FALLOS);
+        scanner.close();
     }
 }

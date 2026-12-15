@@ -1,6 +1,5 @@
 package lle;
 
-
 import java.util.Arrays;
 import java.util.Random;
 
@@ -12,12 +11,14 @@ public class V1Juego {
 
     private final String palabraSecreta;
     private final char[] progreso;
+    private int fallos;
 
     public V1Juego() {
         Random random = new Random();
         this.palabraSecreta = PALABRAS[random.nextInt(PALABRAS.length)];
         this.progreso = new char[this.palabraSecreta.length()];
         Arrays.fill(this.progreso, '_');
+        this.fallos = 0;
     }
 
     public boolean intentarLetra(char letra) {
@@ -29,6 +30,10 @@ public class V1Juego {
                 progreso[i] = letraMayuscula;
                 acierto = true;
             }
+        }
+
+        if (!acierto) {
+            fallos++;
         }
         return acierto;
     }
@@ -42,6 +47,10 @@ public class V1Juego {
             }
         }
         return sb.toString();
+    }
+
+    public int getFallos() {
+        return fallos;
     }
 
     public String getPalabraSecreta() {
