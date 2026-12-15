@@ -38,5 +38,10 @@ public class ConsolaAhorcado {
                 System.out.println("Fallo. La letra '" + Character.toUpperCase(letra) + "' no esta en la palabra.");
             }
         }
+
+        // Muestra el dibujo final completo al alcanzar los 6 fallos
+        System.out.println("\n" + DIBUJOS_AHORCADO[juego.getFallos()]);
+        System.out.println("Fallos: " + juego.getFallos() + "/" + V1Juego.MAX_FALLOS);
+        scanner.close();
     }
 }
