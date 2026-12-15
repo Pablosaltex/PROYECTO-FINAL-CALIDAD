@@ -19,7 +19,7 @@ public class ConsolaAhorcado {
 
         System.out.println("=== JUEGO AHORCADO (v1.0) ===");
 
-        while (juego.getFallos() < V1Juego.MAX_FALLOS) {
+        while (!juego.estaTerminado()) {
             System.out.println("\n" + DIBUJOS_AHORCADO[juego.getFallos()]);
             System.out.println("Palabra: " + juego.getProgresoFormateado());
             System.out.println("Fallos: " + juego.getFallos() + "/" + V1Juego.MAX_FALLOS);
@@ -39,9 +39,13 @@ public class ConsolaAhorcado {
             }
         }
 
-        // Muestra el dibujo final completo al alcanzar los 6 fallos
         System.out.println("\n" + DIBUJOS_AHORCADO[juego.getFallos()]);
-        System.out.println("Fallos: " + juego.getFallos() + "/" + V1Juego.MAX_FALLOS);
+        if (juego.haGanado()) {
+            System.out.println("¡VICTORIA! Has adivinado la palabra: " + juego.getPalabraSecreta());
+        } else {
+            System.out.println("DERROTA. Has agotado los " + V1Juego.MAX_FALLOS + " intentos. La palabra era: " + juego.getPalabraSecreta());
+        }
+
         scanner.close();
     }
 }
