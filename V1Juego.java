@@ -49,6 +49,23 @@ public class V1Juego {
         return sb.toString();
     }
 
+    public boolean haGanado() {
+        for (char c : progreso) {
+            if (c == '_') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean haPerdido() {
+        return fallos >= MAX_FALLOS;
+    }
+
+    public boolean estaTerminado() {
+        return haGanado() || haPerdido();
+    }
+
     public int getFallos() {
         return fallos;
     }
