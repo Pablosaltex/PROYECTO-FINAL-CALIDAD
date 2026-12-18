@@ -99,6 +99,11 @@ public class ConsolaAhorcado {
             }
 
             char letra = entrada.charAt(0);
+            if (juego.yaIntentada(letra)) {
+                System.out.println("Ya has introducido la letra '" + Character.toUpperCase(letra) + "'. No consume intento.");
+                continue;
+            }
+
             if (juego.intentarLetra(letra)) {
                 System.out.println("¡Acierto! La letra '" + Character.toUpperCase(letra) + "' esta en la palabra.");
             } else {
