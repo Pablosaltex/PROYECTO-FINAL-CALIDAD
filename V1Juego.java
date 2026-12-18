@@ -1,7 +1,9 @@
 package lle;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 public class V1Juego {
     private static final String[] PALABRAS = {
@@ -11,27 +13,40 @@ public class V1Juego {
 
     private final String palabraSecreta;
     private final char[] progreso;
+    private final Set<Character> letrasUsadas;
     private int fallos;
 
+    // Modo 1 jugador (v1.0)
     public V1Juego() {
         Random random = new Random();
         this.palabraSecreta = PALABRAS[random.nextInt(PALABRAS.length)];
         this.progreso = new char[this.palabraSecreta.length()];
         Arrays.fill(this.progreso, '_');
+        this.letrasUsadas = new HashSet<>();
         this.fallos = 0;
     }
 
+    // Modo 2 jugadores (v1.1): palabra propuesta por el otro jugador
     public V1Juego(String palabraManual) {
         this.palabraSecreta = palabraManual.trim().toUpperCase();
         this.progreso = new char[this.palabraSecreta.length()];
         Arrays.fill(this.progreso, '_');
+        this.letrasUsadas = new HashSet<>();
         this.fallos = 0;
+    }
+
+    public boolean yaIntentada(char letra) {
+        return letrasUsadas.contains(Character.toUpperCase(letra));
     }
 
     public boolean intentarLetra(char letra) {
         char letraMayuscula = Character.toUpperCase(letra);
-        boolean acierto = false;
+        if (letrasUsadas.contains(letraMayuscula)) {
+            return false;
+        }
+        letrasUsadas.add(letraMayuscula);
 
+        boolean acierto = false;
         for (int i = 0; i < palabraSecreta.length(); i++) {
             if (palabraSecreta.charAt(i) == letraMayuscula) {
                 progreso[i] = letraMayuscula;
