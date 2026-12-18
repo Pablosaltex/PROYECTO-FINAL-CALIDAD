@@ -21,6 +21,13 @@ public class V1Juego {
         this.fallos = 0;
     }
 
+    public V1Juego(String palabraManual) {
+        this.palabraSecreta = palabraManual.trim().toUpperCase();
+        this.progreso = new char[this.palabraSecreta.length()];
+        Arrays.fill(this.progreso, '_');
+        this.fallos = 0;
+    }
+
     public boolean intentarLetra(char letra) {
         char letraMayuscula = Character.toUpperCase(letra);
         boolean acierto = false;
